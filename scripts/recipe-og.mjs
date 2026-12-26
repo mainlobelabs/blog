@@ -67,6 +67,7 @@ function hardwareBlock(data) {
 
 function sessionRows(data) {
   const contexts = data.kvContexts;
+  const capContext = data.capContext;
   return d({ flexDirection: "column", gap: 10, width: "100%" },
     d({ justifyContent: "flex-end", ...mono({ fontSize: 11, color: C.muted }) },
       label({}, "Sessions by context"),
@@ -77,7 +78,7 @@ function sessionRows(data) {
         d({ flex: 1, flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-end", gap: 3 },
           ...Array.from({ length: sessions }, () => d({ width: 12, height: 16, background: C.amber })),
         ),
-        label({ width: 90, textAlign: "right", ...mono({ fontSize: 14, color: C.muted }) }, `${Math.floor(context / 1000)}k`),
+        label({ width: 90, textAlign: "right", ...mono({ fontSize: 14, color: C.muted }) }, `${Math.floor(context / 1000)}k${context === capContext ? "*" : ""}`),
         label({ width: 55, textAlign: "right", ...mono({ fontSize: 16, color: C.amber }) }, `${sessions}×`),
       );
     }),
@@ -95,7 +96,10 @@ function kvPanel(data) {
         label({ fontSize: 60, fontWeight: 700, lineHeight: 1, color: C.amber }, fmt(data.kvPoolTokens)),
         label({ fontSize: 17, lineHeight: 1.3, color: C.muted }, "tokens of pooled KV capacity"),
       ),
-      d({ flex: 1, minWidth: 0, paddingLeft: 24 }, sessionRows(data)),
+      d({ flex: 1, minWidth: 0, paddingLeft: 24 }, d({ flexDirection: "column", gap: 8 },
+        sessionRows(data),
+        ...(data.capNote ? [label({ fontSize: 11, lineHeight: 1.3, color: C.muted }, data.capNote)] : []),
+      )),
     ),
   );
 }

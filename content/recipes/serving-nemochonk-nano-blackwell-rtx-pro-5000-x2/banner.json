@@ -7,6 +7,8 @@
   "powerLimit": "250 W / GPU",
   "parallelism": "TP 2 · DCP 2",
   "kvContexts": [262144, 524288, 1048576],
+  "capContext": 1048576,
+  "capNote": "* --max-model-len 524288 caps each session; tested with 5+ and 8+ sessions.",
   "kvPoolTokens": 3133420,
   "precision": "FP8",
   "workload": "16,384 input + 512 output tokens/chat",

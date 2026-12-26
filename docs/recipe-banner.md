@@ -56,7 +56,7 @@ Update the JSON and rerun the explicit generation command. The generator does no
 | `ttftSeconds` | Yes | Median TTFT seconds aligned with `chats` |
 | `eyebrow` | No | Optional banner eyebrow text |
 
-`chats`, `decodePerChat`, and `ttftSeconds` must be non-empty arrays of equal length. The KV pool number is formatted from `kvPoolTokens`; there is no separate label input.
+`chats`, `decodePerChat`, and `ttftSeconds` must be non-empty arrays of equal length. The KV pool number is formatted from `kvPoolTokens`; there is no separate label input. Optional `capContext` and `capNote` fields mark a context row and explain the cap in both the page graphic and OG banner.
 
 ## Outputs
 

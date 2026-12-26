@@ -1,6 +1,6 @@
 ---
 title: "Serving NemoChonk Nano Preview NVFP4 with vLLM on Blackwell (RTX PRO 5000 × 2)"
-description: "A reproducible vLLM recipe for Xylolabs/NemoChonk-Nano-95B-A7B-Preview-NVFP4: two power-limited 250 W RTX PRO 5000 Blackwell GPUs, a 3.1M-token FP8 KV pool, and 182.77 tok/s decode per chat."
+description: "A vLLM deployment recipe for Xylolabs/NemoChonk-Nano-95B-A7B-Preview-NVFP4: two power-limited 250 W RTX PRO 5000 Blackwell GPUs, a 3.1M-token FP8 KV pool, and 182.77 tok/s decode per chat. Compose requires the image build, patch, and portable paths."
 date: "2026-12-26"
 tags: ["LLM", "vLLM", "Inference", "Docker", "Blackwell"]
 ---
@@ -11,7 +11,7 @@ tags: ["LLM", "vLLM", "Inference", "Docker", "Blackwell"]
 
 I wanted to maximise the KV pool on Hydrogen for large-context orchestrators. I didn’t need one massive chat; I needed a bunch of agents holding hundreds of thousands of tokens each at the same time. I was already running FP8 KV, and dropping precision further felt like a quality risk I wasn’t willing to take just to squeeze more out of the two cards I had.
 
-The Preview NVFP4 repo is based on Mistral 5 Nano, which has one KV head, so with tensor parallelism set to `2` I was storing the same KV on both Blackwell cards. `--decode-context-parallel-size 2` (DCP2) splits the decode context across the pair instead of replicating that KV; the compromise is more pooled context in exchange for less dedicated compute per chat, which pushes prefill and decode latency up. At **8 concurrent chats**, total output only went from **180 to 178 tok/s**, while decode per chat landed at **61.03 tok/s**. I’d take that for nearly double the KV, but the latency cost is real.
+The Preview NVFP4 repo is based on Mistral 5 Nano, which has one KV head, so with tensor parallelism set to `2` I was storing the same KV on both Blackwell cards. `--decode-context-parallel-size 2` (DCP2) splits the decode context across the pair instead of replicating that KV; the compromise is more pooled context in exchange for less dedicated compute per chat, which pushes prefill and decode latency up. At **8 concurrent chats**, batch tok/s only went from **180 to 178**, while decode per chat landed at **61.03 tok/s**. I’d take that for nearly double the KV, but the latency cost is real.
 
 ## Prerequisites
 
@@ -58,7 +58,7 @@ curl -fsS http://127.0.0.1:8000/v1/chat/completions \
 
 ## Benchmark
 
-{{< kv_pool total="3133420" label="3,133,420" gpus="2" contexts="262144,524288,1048576" >}}
+{{< kv_pool total="3133420" label="3,133,420" gpus="2" contexts="262144,524288,1048576" capContext="1048576" capNote="* --max-model-len 524288 caps each session; tested with 5+ and 8+ sessions." >}}
 
 ### Decode per chat — DCP on
 
@@ -84,7 +84,7 @@ I ran TP2 with 16,384 input tokens and 512 output tokens per chat, changing only
 
 Aggregate decode is decode/chat multiplied by the chat count; batch tok/s remains the end-to-end figure.
 
-At eight chats I lost roughly 1% of end-to-end throughput, against roughly 10% in decode per chat. For 95% more KV, I’m happy with that trade; I only ran each configuration once.
+At eight chats I lost roughly 1% of batch tok/s, against roughly 10% in decode per chat. For 95% more KV, I’m happy with that trade; I only ran each configuration once.
 
 **n.b.** TTFT is the median time until my client saw output; at one chat, vLLM recorded 1.62s of prefill and 2.80s of decode, yet my client saw first output at 3.97s and the last at 4.43s. That’s consistent with buffered delivery, not a direct measurement of model TTFT.
 
@@ -94,7 +94,7 @@ At eight chats I lost roughly 1% of end-to-end throughput, against roughly 10% i
 - Maximum model length `524288` and maximum sequences `16`.
 - Humming MoE backend with BF16 activations and selected BF16 projections.
 - MTP speculative decoding with one draft token.
-- Custom all-reduce disabled in favor of NCCL; configure InfiniBand settings for the host.
+- Custom all-reduce disabled in favor of NCCL; PCIe only, with NCCL_IB_DISABLE=1 and no InfiniBand setup.
 - Check the startup log for the actual KV-cache allocation before changing context or sequence limits.
 
 ## Active vLLM configuration
@@ -402,4 +402,4 @@ class MistralNvfp4RoutedExpertsConfig(QuantizationConfig):
 - My Compose file isn’t standalone; reproduction needs the image build, patch, and portable paths. The patch only reads `/tuning/fp4-modules.json` for an NVFP4 trunk.
 - The patch’s `NEMO_` switches are separate: `TRUNK=fp8` targets eligible linear layers, `KEEP_BF16` exempts selected layers, `FP8_HEAD=0` skips FP8 on the output head, `EXPERT_A16=1` selects BF16 expert activations, and `CALIBRATE=0` disables calibration.
 - PCIe only, with `NCCL_IB_DISABLE=1` and no InfiniBand setup. To match the verified power caps: `sudo nvidia-smi -i 0,1 -pl 250`.
-- `--max-model-len 524288` caps each session. The pool fits 5 × 524,288 on paper, not 2 × 1,048,576; I didn’t test five full sessions.
+- `--max-model-len 524288` caps each session. The pool fits 5 × 524,288 on paper, not 2 × 1,048,576; I’ve run it with 5+ and 8+ sessions.

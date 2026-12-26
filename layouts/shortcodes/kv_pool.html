@@ -2,6 +2,8 @@
 {{- $label := .Get "label" | default (printf "%d" $total) -}}
 {{- $gpus := int (.Get "gpus" | default 2) -}}
 {{- $contexts := .Get "contexts" | default "262144,524288,1048576" -}}
+{{- $capContext := int (.Get "capContext" | default "0") -}}
+{{- $capNote := .Get "capNote" -}}
 <div class="kv-pool" role="group" aria-label="{{ $label }} token KV pool across {{ $gpus }} GPUs">
   <div class="kv-pool-top"><span>KV POOL</span><span>{{ $gpus }} GPUs</span></div>
   <div class="kv-pool-number">{{ $label }}</div>
@@ -11,12 +13,12 @@
       {{- $contextInt := int $context -}}
       {{- $sessions := int (div $total $contextInt) -}}
       <div class="kv-pool-session-row">
-        <div class="kv-pool-session-meta"><span>{{ div $contextInt 1000 }}k context</span><span>{{ $sessions }} sessions</span></div>
+        <div class="kv-pool-session-meta"><span>{{ div $contextInt 1000 }}k context{{ if eq $contextInt $capContext }}<sup>*</sup>{{ end }}</span><span>{{ $sessions }} sessions</span></div>
         <div class="kv-pool-session-rectangles" aria-hidden="true">
           {{- range seq $sessions }}<span class="kv-session-rectangle"></span>{{ end -}}
         </div>
       </div>
     {{- end -}}
   </div>
-  <div class="kv-pool-note">Estimated sessions = floor(KV pool tokens ÷ context length); other limits may apply.</div>
+  <div class="kv-pool-note">Estimated sessions = floor(KV pool tokens ÷ context length).{{ if $capNote }} {{ $capNote }}{{ end }}</div>
 </div>

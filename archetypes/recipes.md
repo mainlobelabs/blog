@@ -44,11 +44,11 @@ export VLLM_IMAGE="your-nvfp4-capable-vllm-image"
 
 ## Benchmark
 
-<!-- Add the KV pool, DCP-on decode chart, and DCP-on TTFT chart resources. -->
+<!-- Add the KV pool, DCP-on decode chart, and DCP-on TTFT chart resources. Pass capContext and capNote when documenting a max-model-len cap. -->
 
 ## What did the extra KV cost me?
 
-<!-- Explain the DCP off→on comparison in your own voice. Aggregate decode = decode/chat × chats. -->
+<!-- Explain the DCP off→on comparison in your own voice. Use batch tok/s and aggregate decode = decode/chat × chats. -->
 
 {{< table_scroll label="DCP off versus on benchmark measurements" >}}
 
