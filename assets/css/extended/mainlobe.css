@@ -818,6 +818,12 @@ body.list .main:has(.mainlobe-hero) {
   font-weight: 400;
 }
 
+.blog-hero h1 s {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #e8a33d;
+}
+
 .blog-hero .lede {
   max-width: 52ch;
   margin: 0 0 28px;
