@@ -1,7 +1,7 @@
 {{- $visible := where site.RegularPages "Params.hiddenInHomeList" "!=" "true" -}}
 {{- $posts := where $visible "Section" "posts" -}}
 {{- $recipes := where $visible "Section" "recipes" -}}
-{{- $benchmarks := union (where $visible "Section" "benchmarks") (where $visible "Section" "papers") -}}
+{{- $benchmarks := where $visible "Section" "benchmarks" -}}
 {{- $posts = $posts.ByDate.Reverse -}}
 {{- $recipes = $recipes.ByDate.Reverse -}}
 {{- $benchmarks = $benchmarks.ByDate.Reverse -}}
