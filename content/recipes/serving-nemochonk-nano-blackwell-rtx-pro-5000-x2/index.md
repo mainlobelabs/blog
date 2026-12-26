@@ -10,7 +10,7 @@ tags: ["LLM", "vLLM", "Inference", "Docker", "Blackwell"]
 
 ## More KV without dropping FP8
 
-I keep having to explain to large-context orchestrators why 1.60M tokens of KV is not enough when each agent needs hundreds of thousands of tokens alive at once. I wasn’t after one giant chat; I needed a bunch of them running concurrently. I was already using FP8 for the KV, and dropping precision further felt like a quality risk I wasn’t willing to take just to squeeze more out of the two cards I had.
+I wanted to maximise the KV pool on Hydrogen for large-context orchestrators. I didn’t need one massive chat; I needed a bunch of agents holding hundreds of thousands of tokens each at the same time. I was already running FP8 KV, and dropping precision further felt like a quality risk I wasn’t willing to take just to squeeze more out of the two cards I had.
 
 NemoChonk Nano runs on Mistral 5 Nano, which has one KV head. With tensor parallelism set to `2`, I was storing the same KV on both Blackwell cards. Enabling decode context parallelism (`--decode-context-parallel-size 2`) split the cache across the pair instead, taking the pool from **1.60M to 3.13M tokens** without dropping FP8. It wasn’t free: prefill and decode per chat got worse. At **8 concurrent chats**, total output only went from **180 to 178 tok/s**, while decode per chat landed at **61.03 tok/s**. I’d take that for nearly double the KV, but the latency cost is real.
 
