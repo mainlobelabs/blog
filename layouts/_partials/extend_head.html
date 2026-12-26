@@ -1,0 +1,29 @@
+{{/* Main Lobe app metadata. PaperMod calls extend_head.html from its head partial. */}}
+<link rel="manifest" href="{{ "manifest.json" | relURL }}">
+<link rel="me" href="https://mrzk.io/">
+<meta name="application-name" content="{{ site.Title }}">
+<meta name="apple-mobile-web-app-title" content="{{ site.Title }}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="msapplication-TileColor" content="#0B1014">
+<meta name="msapplication-TileImage" content="{{ "ms-icon-144x144.png" | relURL }}">
+<meta name="msapplication-config" content="{{ "browserconfig.xml" | relURL }}">
+
+{{/* Keep the personal author entity connected to the Main Lobe publication. */}}
+{{- $author := .Params.author | default site.Params.author -}}
+{{- if and (or .IsHome .IsPage) (eq $author "Andryo Marzuki") -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://mrzk.io/#person",
+  "name": "Andryo Marzuki",
+  "url": "https://mrzk.io/",
+  "sameAs": [
+    "https://github.com/marzukia",
+    "https://www.linkedin.com/in/andryomarzuki/",
+    "https://orcid.org/0009-0001-4602-6666"
+  ]
+}
+</script>
+{{- end -}}

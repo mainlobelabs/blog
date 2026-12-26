@@ -1,12 +1,7 @@
 locale = "en-AU"
 title = "Main Lobe Labs"
-description = "Technical notes, recipes, and LLM benchmarks from Main Lobe Labs."
+description = "Independent LLM research lab in Melbourne. Mechanistic questions about model compression and memorisation: what pruning, quantisation and distillation actually remove, and how memorised data distorts every measurement of them."
 
 [params]
-  description = "Technical notes, recipes, and LLM benchmarks from Main Lobe Labs."
-
-[params.author]
-  name = "Main Lobe Labs"
-  image = "img/mainlobe/mark.svg"
-  headline = "Independent LLM research"
-  bio = "Technical notes, recipes, and benchmarks from an independent LLM research lab."
+  description = "Independent LLM research lab in Melbourne. Mechanistic questions about model compression and memorisation: what pruning, quantisation and distillation actually remove, and how memorised data distorts every measurement of them."
+  author = "Andryo Marzuki"

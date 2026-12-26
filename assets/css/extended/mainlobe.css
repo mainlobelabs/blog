@@ -1005,3 +1005,25 @@ body.list .main:has(.mainlobe-hero) {
   .blog-hero .c5 .ink-mark,
   .blog-hero .c6 .ink-mark { opacity: 0; }
 }
+
+.mainlobe-author-credit {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 28px 24px;
+  color: #8593a0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  text-align: right;
+}
+
+.mainlobe-author-credit a {
+  color: #a8b4c0;
+}
+
+.mainlobe-author-credit a:hover {
+  color: #ffc46b;
+}
+
+body.single .mainlobe-author-credit {
+  max-width: 816px;
+}

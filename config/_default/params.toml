@@ -11,13 +11,26 @@ disableSpecial1stPost = false
 disableScrollToTop = false
 ShowFullTextinRSS = true
 ShowShareButtons = false
+images = ["img/ogbanner.png"]
 
 [label]
   text = "[main·lobe] labs"
 
 [assets]
-  favicon = "img/mainlobe/mark.svg"
+  favicon = "favicon.svg"
+  favicon16x16 = "favicon-16x16.png"
+  favicon32x32 = "favicon-32x32.png"
+  apple_touch_icon = "apple-touch-icon.png"
   theme_color = "#0B1014"
+
+[schema]
+  publisherType = "Organization"
+  sameAs = [
+    "https://mainlobe.sh/",
+    "https://mrzk.io/",
+    "https://github.com/marzukia",
+    "https://www.linkedin.com/in/andryomarzuki/",
+  ]
 
 [homeInfoParams]
   Title = "Maximum energy in one direction. *Deliberate nulls* everywhere else."

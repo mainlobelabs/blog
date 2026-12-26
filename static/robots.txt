@@ -1,2 +1,2 @@
 User-agent: *
-Sitemap: https://mrzk.io/sitemap.xml
+Sitemap: https://mainlobelabs.github.io/blog/sitemap.xml

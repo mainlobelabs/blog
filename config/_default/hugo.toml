@@ -1,6 +1,6 @@
 enableGitInfo = true
 theme = "PaperMod"
-baseURL = "http://localhost:1313/"
+baseURL = "https://mainlobelabs.github.io/blog/"
 defaultContentLanguage = "en"
 
 enableRobotsTXT = false

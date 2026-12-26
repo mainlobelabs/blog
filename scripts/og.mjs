@@ -1,34 +1,32 @@
-// OG image generator for mrzk.io — one 1200x630 poster per post/paper + site default.
+// OG image generator for Main Lobe Labs — one 1200x630 poster per post/paper + site default.
 //
 // Usage:  bun run og        (before `hugo` in CI, or once after cloning for dev)
 //
 // Reads each item's front matter (title, tags, date) in content/posts and
 // content/papers and writes content/<section>/<slug>/og.png. The site default
-// (home + pages without a post image) is written to static/img/ogbanner.png.
-// Outputs are gitignored and regenerated on every build, so adding a post
-// needs zero manual work.
+// is copied from the approved Main Lobe card to static/img/ogbanner.png.
+// Outputs are regenerated on every build, so adding a post needs zero manual work.
 //
-// Design system: enokidev/ui (enoki.css tokens) 3-face system. Poster frame
-// with hard offset shadow, Anton display (solid + hollow last word),
-// Archivo labels (site UI face), tag chips. No serif — posters carry no prose.
+// Design system: Main Lobe dark palette, amber accents, hard offset shadow,
+// Anton display (solid + hollow last word), Archivo labels, and tag chips.
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { createElement as h } from "satori/jsx";
-import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, existsSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-// ---- site tokens (assets/css/enoki.css :root, light) ----
-const PAPER = "#efe9db";
-const PAPER2 = "#e7ddc9";
-const PAPER3 = "#ddd0b6";
-const INK = "#16130e";
-const INK2 = "#5a5140";
-const RED = "#c21c00";
-const CREAM = "#f1ead9";
-const GRID = "rgba(22,19,14,0.07)";
+// ---- Main Lobe site tokens ----
+const PAPER = "#0b1014";
+const PAPER2 = "#111b24";
+const PAPER3 = "#1b2530";
+const INK = "#d7dee4";
+const INK2 = "#8593a0";
+const RED = "#e8a33d";
+const CREAM = "#0b1014";
+const GRID = "rgba(215,222,228,0.07)";
 const GRIDBG = `linear-gradient(to right, ${GRID} 1px, transparent 1px), linear-gradient(to bottom, ${GRID} 1px, transparent 1px)`;
 
 // ---- fonts (committed, woff1 — satori's bundled opentype is woff1-only) ----
@@ -44,9 +42,9 @@ const W = 1200;
 const H = 630;
 const MARK = "#ff00ff"; // hollow marker colour, swapped for stroke post-render
 const HOLLOW_STROKE = 2.5;
-const SITE = "MRZK";
-const SLOGAN = "Net Zero Productivity by 2050";
-const URL = "mrzk.io";
+const SITE = "MAIN LOBE";
+const SLOGAN = "Independent LLM research";
+const URL = "mainlobe.sh";
 
 // ---- element helpers (satori: every container with children needs display) ----
 const d = (style, ...c) => h("div", { style: { display: "flex", ...style } }, ...c);
@@ -64,7 +62,7 @@ const barcode = () =>
 const headerStrip = (label) =>
   d({ ...mono({ background: INK, justifyContent: "space-between", alignItems: "center", padding: "14px 24px", fontSize: 15, letterSpacing: "0.1em", color: CREAM }) },
     sp(null, label),
-    sp({ color: "#ff5a3c" }, `${W}×${H}`),
+    sp({ color: "#e8a33d" }, `${W}×${H}`),
   );
 
 const metaRow = ({ date, words, kind = "POSTS" }) =>
@@ -125,28 +123,6 @@ function poster({ title, date, words, tags, kind = "POSTS" }) {
   );
 }
 
-// ---- site default: ANDRYO (solid) / MARZUKI (hollow) + slogan ----
-function homeBanner() {
-  const size = 150;
-  return d({ width: W, height: H, background: PAPER3, backgroundImage: GRIDBG, backgroundSize: "48px 48px", padding: 44, boxSizing: "border-box" },
-    d({ width: "100%", height: "100%", background: PAPER, border: `3px solid ${INK}`, boxShadow: `14px 14px 0 ${INK}`, flexDirection: "column", boxSizing: "border-box" },
-      headerStrip(SITE),
-      d({ flex: 1, flexDirection: "column", justifyContent: "center", padding: "20px 36px 28px" },
-        h("h1", { style: { display: "flex", ...anton({ fontSize: size, lineHeight: 0.92, letterSpacing: "1px", color: INK, margin: 0 }) } }, "ANDRYO"),
-        h("h1", { style: { display: "flex", ...anton({ fontSize: size, lineHeight: 0.92, letterSpacing: "1px", color: MARK, margin: 0 }) } }, "MARZUKI"),
-        d({ marginTop: 36, alignItems: "center", gap: 16 },
-          d({ width: 18, height: 18, background: RED }),
-          sp({ ...mono({ fontSize: 20, fontWeight: 700, letterSpacing: "0.14em", color: INK }) }, SLOGAN),
-        ),
-        d({ marginTop: "auto", justifyContent: "space-between", alignItems: "flex-end", gap: 24 },
-          sp({ ...mono({ fontSize: 13, letterSpacing: "0.1em", color: INK2 }) }, `${URL} / ${SITE}`),
-          barcode(),
-        ),
-      ),
-    ),
-  );
-}
-
 // ---- render: satori -> hollow swap -> resvg png ----
 async function svgOf(el) {
   let svg = await satori(el, { width: W, height: H, fonts, loadGoogleFonts: false });
@@ -202,7 +178,8 @@ for (const section of ["posts", "papers"]) {
 try {
   const out = join(ROOT, "static/img/ogbanner.png");
   mkdirSync(dirname(out), { recursive: true });
-  await render(out, homeBanner());
+  // Use the approved Main Lobe card from the main site as the site-wide fallback.
+  copyFileSync(join(ROOT, "static/img/mainlobe/social-card.png"), out);
   console.log("og  (default -> static/img/ogbanner.png)");
 } catch (e) {
   failed++;

@@ -1,0 +1,14 @@
+{{- $names := .Params.authors -}}
+{{- if not $names -}}
+  {{- $name := .Params.author | default site.Params.author -}}
+  {{- if $name }}{{ $names = slice $name }}{{ end -}}
+{{- end -}}
+{{- $authors := slice -}}
+{{- range $names -}}
+  {{- $author := dict "@type" "Person" "name" . "affiliation" (dict "@type" "Organization" "name" site.Title) -}}
+  {{- if eq . "Andryo Marzuki" -}}
+    {{- $author = merge $author (dict "@id" "https://mrzk.io/#person" "url" "https://mrzk.io/") -}}
+  {{- end -}}
+  {{- $authors = $authors | append $author -}}
+{{- end -}}
+{{- return $authors -}}

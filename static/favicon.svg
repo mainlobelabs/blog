@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Main Lobe Labs">
+  <!--
+    ML monogram on its own charcoal plate. The plate is deliberately lighter than the
+    site ground (#0b1014): a favicon is composited against browser chrome, not the page,
+    so it carries its own background rather than inheriting one.
+  -->
+  <rect width="512" height="512" fill="#333333"/>
+  <rect x="2.5" y="2.5" width="507" height="507" fill="none" stroke="#111111" stroke-width="5"/>
+
+  <!-- Gleam quarter-round, cut from the M's top-left. Drawn first; the M overlaps it by
+       1 unit so the shared arc cannot show an antialiasing seam. -->
+  <path d="M73 128 H127 A54 54 0 0 1 73 182 Z" fill="#FFFFFF"/>
+
+  <path d="M73 387 V181 A53 53 0 0 0 126 128 H140 L174.5 256 L209 128 H276 V387 H221 V169 L174.5 341 L128 169 V387 Z" fill="#FFC907"/>
+
+  <!-- L is an outline, not a fill — it frames the flask sitting in its crook. -->
+  <path d="M291 129 H345 V333 H443 V387 H291 Z" fill="none" stroke="#FFC907" stroke-width="13"/>
+
+  <rect x="379" y="211" width="46" height="18" rx="3" fill="#FFFFFF"/>
+  <path d="M393 229 H411 V243 L427.2 282 H376.8 L393 243 Z" fill="#FFFFFF"/>
+  <path d="M376.8 282 H427.2 L438 310 Q444 320 434 320 H370 Q360 320 366 310 Z" fill="#FFC907"/>
+  <path d="M381 292 L375 307" fill="none" stroke="#333333" stroke-width="8" stroke-linecap="round"/>
+</svg>
