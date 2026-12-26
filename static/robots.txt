@@ -1,2 +1,2 @@
 User-agent: *
-Sitemap: https://blog.mainlobe.sh/sitemap.xml
+Sitemap: https://mrzk.io/sitemap.xml

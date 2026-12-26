@@ -42,7 +42,7 @@
 
 [[main]]
   name = "RSS"
-  url = "https://blog.mainlobe.sh/index.xml"
+  url = "https://mrzk.io/index.xml"
   weight = 30
   [main.params]
     icon = "rss"
