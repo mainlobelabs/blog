@@ -19,8 +19,8 @@ tags = []
 
 ## Configuration
 
-- Model: `[model-name]`
-- Served model name: `[served-model-name]`
+- Model: `[exact-hugging-face-repo]`
+- Served model name: `[served-model-alias]`
 - Image: `[image-name]`
 - API endpoint: `http://127.0.0.1:[port]`
 - Hardware: `[hardware]`
@@ -42,9 +42,19 @@ tags = []
 
 ## Benchmark
 
-<!-- Record the workload and measured values. Use decode/chat alongside total output. -->
+<!-- Add the KV pool, DCP-on decode chart, and DCP-on TTFT chart resources. -->
 
-<!-- Add decode.json and ttft.json page resources, then use recipe_chart for both graphs and table_scroll for the raw measurements. -->
+## What did the extra KV cost me?
+
+<!-- Explain the DCP off→on comparison in your own voice. Aggregate decode = decode/chat × chats. -->
+
+{{< table_scroll label="DCP off versus on benchmark measurements" >}}
+
+| Chats | DCP | Batch tok/s | Decode/chat | Aggregate decode | Prefill/chat | TTFT (s) |
+| --- | --- | --- | --- | --- | --- | --- |
+| [chats] | Off → On | [batch-off → batch-on] | [decode-off → decode-on] | [aggregate-off → aggregate-on] | [prefill-off → prefill-on] | [ttft-off → ttft-on] |
+
+{{< /table_scroll >}}
 
 ## Deployment profile
 
@@ -58,6 +68,10 @@ tags = []
 ```yaml
 # Replace with the active deployment configuration.
 ```
+
+### NVFP4 patch
+
+<!-- Add the complete patch and its source link. -->
 
 ## System configuration
 
@@ -73,3 +87,7 @@ tags = []
 | NVIDIA driver | `[driver]` |
 | CUDA | `[cuda]` |
 | Docker Engine | `[docker]` |
+
+## Deployment notes
+
+<!-- Add reproduction constraints, precision switches, power caps, and session-limit caveats. -->

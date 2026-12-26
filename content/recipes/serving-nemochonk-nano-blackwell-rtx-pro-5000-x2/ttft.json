@@ -20,7 +20,7 @@
   },
   "options": {
     "plugins": {
-      "title": {"display": true, "text": "Median time to first token", "color": "#D7DEE4"},
+      "title": {"display": true, "text": "Median TTFT — DCP on", "color": "#D7DEE4"},
       "legend": {"display": false}
     },
     "scales": {

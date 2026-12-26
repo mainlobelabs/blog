@@ -1,6 +1,6 @@
 {
-  "model": "mistral-5-nano",
-  "fullModel": "NemoChonk-Nano-95B-A7B-Uncensored-NVFP4A16",
+  "model": "nemochonk",
+  "fullModel": "Xylolabs/NemoChonk-Nano-95B-A7B-Preview-NVFP4",
   "hardware": "2 × NVIDIA RTX PRO 5000 Blackwell",
   "eyebrow": "Large-context inference / Blackwell",
   "gpuMemory": "48,935 MiB / GPU",

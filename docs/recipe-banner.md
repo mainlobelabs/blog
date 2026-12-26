@@ -29,6 +29,7 @@ Add `--vllm` and the appropriate `--id-range` when using exact-token vLLM comple
 Copy the measured values into `banner.json` in the same concurrency order as `chats`:
 
 - `decode/chat` becomes `decodePerChat`.
+- Aggregate decode in the post table is calculated as `decodePerChat[index] × chats[index]`; it is not a separate benchmark input.
 - `TTFT(median)` becomes `ttftSeconds`; convert milliseconds to seconds.
 - `kv_cache_size_tokens` becomes `kvPoolTokens`.
 - The command’s input and output lengths become the `workload` label.

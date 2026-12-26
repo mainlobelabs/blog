@@ -17,7 +17,7 @@
   },
   "options": {
     "plugins": {
-      "title": {"display": true, "text": "Decode per chat"},
+      "title": {"display": true, "text": "Decode per chat — DCP on"},
       "legend": {"display": false}
     },
     "scales": {
