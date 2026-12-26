@@ -1,5 +1,5 @@
 enableGitInfo = true
-baseURL = "https://mrzk.io/"
+baseURL = "https://blog.mainlobe.sh/"
 defaultContentLanguage = "en"
 
 enableRobotsTXT = false

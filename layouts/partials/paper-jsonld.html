@@ -3,7 +3,7 @@
 {{ $authors := slice }}
 {{ range .Params.authors }}
 {{ if eq . "Andryo Marzuki" }}
-{{ $authors = $authors | append (dict "@type" "Person" "@id" "https://mrzk.io/#person" "name" "Andryo Marzuki") }}
+{{ $authors = $authors | append (dict "@type" "Person" "@id" "https://blog.mainlobe.sh/#person" "name" "Andryo Marzuki") }}
 {{ else }}
 {{ $authors = $authors | append (dict "@type" "Person" "name" .) }}
 {{ end }}

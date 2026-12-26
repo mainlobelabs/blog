@@ -46,7 +46,7 @@ const MARK = "#ff00ff"; // hollow marker colour, swapped for stroke post-render
 const HOLLOW_STROKE = 2.5;
 const SITE = "MRZK";
 const SLOGAN = "Net Zero Productivity by 2050";
-const URL = "mrzk.io";
+const URL = "blog.mainlobe.sh";
 
 // ---- element helpers (satori: every container with children needs display) ----
 const d = (style, ...c) => h("div", { style: { display: "flex", ...style } }, ...c);
