@@ -2,7 +2,6 @@
 title: "Serving NemoChonk Nano with vLLM on Blackwell (RTX PRO 5000 × 2)"
 description: "A reproducible vLLM recipe for NemoChonk Nano: two power-limited 250 W RTX PRO 5000 Blackwell GPUs, a 3.1M-token FP8 KV pool, and 182.77 tok/s decode per chat."
 date: "2026-12-26"
-draft: true
 tags: ["LLM", "vLLM", "Inference", "Docker", "Blackwell"]
 ---
 
