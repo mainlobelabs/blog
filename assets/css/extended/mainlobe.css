@@ -995,7 +995,13 @@ body.list .main:has(.mainlobe-hero) {
   .blog-hero .c1 { transform: translateX(80px); opacity: 1; }
   .blog-hero .c2 { transform: translateX(270px); opacity: 1; }
   .blog-hero .c3 { transform: translateX(460px); opacity: 1; }
+  .blog-hero .c4 { transform: translateX(650px); opacity: 0; }
+  .blog-hero .c5 { transform: translateX(840px); opacity: 0; }
+  .blog-hero .c6 { transform: translateX(1030px); opacity: 0; }
   .blog-hero .c1 .ink-mark,
   .blog-hero .c2 .ink-mark,
   .blog-hero .c3 .ink-mark { opacity: 1; }
+  .blog-hero .c4 .ink-mark,
+  .blog-hero .c5 .ink-mark,
+  .blog-hero .c6 .ink-mark { opacity: 0; }
 }
