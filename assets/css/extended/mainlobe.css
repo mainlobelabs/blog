@@ -696,6 +696,7 @@ body.list .main:has(.mainlobe-hero) {
 
 .home-column h2 {
   margin-bottom: 24px;
+  font-weight: 700;
   color: #e8a33d;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 12px;
