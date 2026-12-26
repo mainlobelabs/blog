@@ -96,10 +96,7 @@ function kvPanel(data) {
         label({ fontSize: 60, fontWeight: 700, lineHeight: 1, color: C.amber }, fmt(data.kvPoolTokens)),
         label({ fontSize: 17, lineHeight: 1.3, color: C.muted }, "tokens of pooled KV capacity"),
       ),
-      d({ flex: 1, minWidth: 0, paddingLeft: 24 }, d({ flexDirection: "column", gap: 8 },
-        sessionRows(data),
-        ...(data.capNote ? [label({ fontSize: 11, lineHeight: 1.3, color: C.muted }, data.capNote)] : []),
-      )),
+      d({ flex: 1, minWidth: 0, paddingLeft: 24 }, sessionRows(data)),
     ),
   );
 }
