@@ -21,7 +21,7 @@ tags = []
 
 - Model: `[exact-hugging-face-repo]`
 - Served model name: `[served-model-alias]`
-- Image: `[image-name]`
+- Image: `${VLLM_IMAGE}`
 - API endpoint: `http://127.0.0.1:[port]`
 - Hardware: `[hardware]`
 - Power limit: `[power-limit]`
@@ -31,6 +31,8 @@ tags = []
 ## Run
 
 ```bash
+# Set VLLM_IMAGE to your verified NVFP4-capable build.
+export VLLM_IMAGE="your-nvfp4-capable-vllm-image"
 # Add the commands needed to reproduce the deployment.
 ```
 
@@ -64,6 +66,8 @@ tags = []
 - Check the startup log for the actual KV-cache allocation before changing context or sequence limits.
 
 ## Active vLLM configuration
+
+<!-- Document --kv-cache-dtype, the vLLM config.py source, and why NEMO_TRUNK=fp8 does not control KV dtype. -->
 
 ```yaml
 # Replace with the active deployment configuration.

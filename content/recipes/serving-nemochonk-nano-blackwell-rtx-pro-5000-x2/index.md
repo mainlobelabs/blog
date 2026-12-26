@@ -16,14 +16,14 @@ The Preview NVFP4 repo is based on Mistral 5 Nano, which has one KV head, so wit
 ## Prerequisites
 
 - Docker Compose with NVIDIA Container Toolkit.
-- The local `nemochonk-rtx:sm120` image and Mistral-format model directory.
+- An NVFP4-capable vLLM build and the Mistral-format model directory. The model card recommends the [Mistral5-NemoChonk-Preview](https://github.com/mistral/Mistral5-NemoChonk-Preview) fork.
 - Two NVIDIA RTX PRO 5000 Blackwell GPUs with sufficient memory for the recorded profile.
 
 ## Configuration
 
 - Model: `Xylolabs/NemoChonk-Nano-95B-A7B-Preview-NVFP4`.
 - Served model name: `nemochonk`.
-- Image: `nemochonk-rtx:sm120`.
+- Image: `${VLLM_IMAGE}` (set this to the NVFP4-capable build you verified).
 - API endpoint: `http://127.0.0.1:8000`.
 - Hardware: two NVIDIA RTX PRO 5000 Blackwell GPUs with 48,935 MiB each.
 - Power limit: 250 W per GPU.
@@ -33,6 +33,8 @@ The Preview NVFP4 repo is based on Mistral 5 Nano, which has one KV head, so wit
 ## Run
 
 ```bash
+# Set this to the NVFP4-capable image you verified.
+export VLLM_IMAGE="your-nvfp4-capable-vllm-image"
 cd "$HOME/vllm"
 docker compose -p vllm-nemochonk -f vllm-nemochonk.yml up -d
 docker logs -f vllm
@@ -97,12 +99,16 @@ At eight chats I lost roughly 1% of end-to-end throughput, against roughly 10% i
 
 ## Active vLLM configuration
 
+I’ve omitted `--kv-cache-dtype` deliberately. In the vLLM build I’m running, leaving it on auto selects `fp8_ds_mla` for Nano’s sparse attention layers. I verified `cache_dtype="fp8_ds_mla"` in vLLM’s `/metrics` output for both the baseline and DCP2 runs.
+
+`NEMO_TRUNK=fp8` controls linear layers. The KV default comes from vLLM’s `model_executor/models/config.py:2121–2128`: when `index_topk` is set and the cache dtype is auto, it selects `fp8_ds_mla`.
+
 ```yaml
 name: vllm-nemochonk
 
 services:
   vllm-nemochonk:
-    image: nemochonk-rtx:sm120
+    image: ${VLLM_IMAGE}
     container_name: vllm
     restart: unless-stopped
     ipc: host
@@ -394,6 +400,6 @@ class MistralNvfp4RoutedExpertsConfig(QuantizationConfig):
 ## Deployment notes
 
 - My Compose file isn’t standalone; reproduction needs the image build, patch, and portable paths. The patch only reads `/tuning/fp4-modules.json` for an NVFP4 trunk.
-- Both runs auto-selected `fp8_ds_mla` KV. The patch’s `NEMO_` switches are separate: `TRUNK=fp8` targets eligible linear layers, `KEEP_BF16` exempts selected layers, `FP8_HEAD=0` skips FP8 on the output head, `EXPERT_A16=1` selects BF16 expert activations, and `CALIBRATE=0` disables calibration.
+- The patch’s `NEMO_` switches are separate: `TRUNK=fp8` targets eligible linear layers, `KEEP_BF16` exempts selected layers, `FP8_HEAD=0` skips FP8 on the output head, `EXPERT_A16=1` selects BF16 expert activations, and `CALIBRATE=0` disables calibration.
 - PCIe only, with `NCCL_IB_DISABLE=1` and no InfiniBand setup. To match the verified power caps: `sudo nvidia-smi -i 0,1 -pl 250`.
 - `--max-model-len 524288` caps each session. The pool fits 5 × 524,288 on paper, not 2 × 1,048,576; I didn’t test five full sessions.
