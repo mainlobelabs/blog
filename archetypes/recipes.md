@@ -4,29 +4,29 @@ draft = true
 title = '{{ replace .File.ContentBaseName "-" " " | title }}'
 description = ''
 tags = []
-architecture = ''
-hardware = ''
 +++
 
-## Summary
+<!-- After generating banner.svg, add the recipe_banner shortcode here with specific alt text. -->
 
-<!-- Describe the recipe in one paragraph. Keep host-specific details out of the public text. -->
+## More KV without dropping FP8
+
+<!-- Replace this heading and explain the hardware constraint, what DCP2 changes, and the measured compromise in your own voice. -->
 
 ## Prerequisites
 
-<!-- List the software, model, hardware, credentials, and access required to reproduce the recipe. -->
-
-- [ ]
+- Docker Compose with NVIDIA Container Toolkit.
+- [model, image, hardware, and access requirements]
 
 ## Configuration
 
-<!-- Replace each bracketed placeholder with the value for this deployment. -->
-
 - Model: `[model-name]`
+- Served model name: `[served-model-name]`
 - Image: `[image-name]`
 - API endpoint: `http://127.0.0.1:[port]`
-- Architecture: `[architecture]`
 - Hardware: `[hardware]`
+- Power limit: `[power-limit]`
+- Parallelism: `[parallelism]`
+- Context and concurrency: `[max-model-len]` maximum model tokens and `[max-num-seqs]` sequences.
 
 ## Run
 
@@ -42,24 +42,34 @@ hardware = ''
 
 ## Benchmark
 
-<!-- Optional: add JSON page resources and use the recipe_chart, kv_pool, and table_scroll shortcodes. -->
+<!-- Record the workload and measured values. Use decode/chat alongside total output. -->
 
-## Deployment configuration
+<!-- Add decode.json and ttft.json page resources, then use recipe_chart for both graphs and table_scroll for the raw measurements. -->
 
-<!-- Paste the actual Compose or deployment file in a fenced code block. -->
+## Deployment profile
+
+- Tensor parallelism `[tensor-parallel-size]` and decode context parallelism `[decode-context-parallel-size]`.
+- Maximum model length `[max-model-len]` and maximum sequences `[max-num-seqs]`.
+- [other deployment flags]
+- Check the startup log for the actual KV-cache allocation before changing context or sequence limits.
+
+## Active vLLM configuration
 
 ```yaml
-# Replace with the actual deployment configuration.
+# Replace with the active deployment configuration.
 ```
 
 ## System configuration
 
-<!-- Record the relevant OS, kernel, GPU/driver, and container runtime details. -->
+<!-- Replace the table with the relevant OS, kernel, GPU, driver, CUDA, and container details. -->
 
-```text
-# Replace with the actual system inventory.
-```
-
-## Notes
-
-<!-- Record constraints, tradeoffs, rollback steps, and environment-specific caveats. -->
+| Component | Value |
+| --- | --- |
+| OS | `[os]` |
+| Kernel | `[kernel]` |
+| GPUs | `[gpus]` |
+| GPU memory | `[gpu-memory]` |
+| Power limit | `[power-limit]` |
+| NVIDIA driver | `[driver]` |
+| CUDA | `[cuda]` |
+| Docker Engine | `[docker]` |

@@ -83,17 +83,14 @@ The KV-pool panel is just a visual summary; the charts are interactive, and the 
 
 ## Deployment profile
 
-These are the values I ran. They are not universal defaults; your hardware and workload get a vote.
-
 - Tensor parallelism `2` and decode context parallelism `2`.
 - Maximum model length `524288` and maximum sequences `16`.
 - Humming MoE backend with BF16 activations and selected BF16 projections.
 - MTP speculative decoding with one draft token.
 - Custom all-reduce disabled in favor of NCCL; configure InfiniBand settings for the host.
+- Check the startup log for the actual KV-cache allocation before changing context or sequence limits.
 
 ## Active vLLM configuration
-
-I’ve removed the comments from the active Compose file so you can see the flags I actually ran.
 
 ```yaml
 name: vllm-nemochonk
@@ -179,8 +176,6 @@ services:
 
 ## System configuration
 
-I pulled the useful bits from `/etc/os-release`, `uname`, `nvidia-smi`, and `docker version` and left the rest of the dump out.
-
 {{< table_scroll label="System specifications" >}}
 
 | Component | Value |
@@ -196,9 +191,3 @@ I pulled the useful bits from `/etc/os-release`, `uname`, `nvidia-smi`, and `doc
 
 {{< /table_scroll >}}
 
-## Notes
-
-- The image `nemochonk-rtx:sm120` is local to the deployment host, not a registry image.
-- The model is mounted read-only at `/model`; cache and tuning mounts are listed in the Compose file.
-- Check the startup log for the actual KV-cache allocation before changing context or sequence limits.
-- Stop the deployment with `docker compose -p vllm-nemochonk -f vllm-nemochonk-nano.yml down`.
