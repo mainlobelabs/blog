@@ -1,0 +1,12 @@
+{{- $visible := where site.RegularPages "Params.hiddenInHomeList" "!=" "true" -}}
+{{- $posts := where $visible "Section" "posts" -}}
+{{- $recipes := where $visible "Section" "recipes" -}}
+{{- $benchmarks := union (where $visible "Section" "benchmarks") (where $visible "Section" "papers") -}}
+{{- $posts = $posts.ByDate.Reverse -}}
+{{- $recipes = $recipes.ByDate.Reverse -}}
+{{- $benchmarks = $benchmarks.ByDate.Reverse -}}
+<div class="home-columns">
+  {{ partial "home_column.html" (dict "title" "Posts" "pages" $posts "empty" "No posts yet.") }}
+  {{ partial "home_column.html" (dict "title" "Recipes" "pages" $recipes "empty" "No recipes yet.") }}
+  {{ partial "home_column.html" (dict "title" "Benchmarks" "pages" $benchmarks "empty" "No benchmarks yet.") }}
+</div>

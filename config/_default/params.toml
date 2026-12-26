@@ -1,35 +1,43 @@
-# ui-hugo theme params
-brand = "MRZK"
-description = "A candid blog by climate risk expert Andryo Marzuki — data, sustainability, finance, and the occasional breakdown in productivity."
-footerStamp = "GO BUILD"
-footerMeta = "© 2026 Andryo Marzuki"
+defaultTheme = "dark"
+disableThemeToggle = true
+disableLangToggle = true
+mainSections = ["posts", "papers", "recipes", "benchmarks"]
+showReadingTime = true
+showWordCount = true
+showBreadCrumbs = true
+showPostNavLinks = true
+showCodeCopyButtons = true
+disableSpecial1stPost = false
+disableScrollToTop = false
+ShowFullTextinRSS = true
+ShowShareButtons = false
 
-# home hero
-heroTitle = "ANDRYO"
-heroHollow = "MARZUKI"
-heroChips = ["NET ZERO PRODUCTIVITY BY 2050"]
+[label]
+  text = "[main·lobe] labs"
 
-# general (harmless, some consumed by site partials)
-enableImageLazyLoading = true
-fingerprintAlgorithm = "sha256"
+[assets]
+  favicon = "img/mainlobe/mark.svg"
+  theme_color = "#0B1014"
 
-# Site-wide robots meta. max-image-preview:large lets Google show full-size
-# image previews for the map/figure heavy posts.
-robots = "index, follow, max-image-preview:large"
+[homeInfoParams]
+  Title = "Maximum energy in one direction. *Deliberate nulls* everywhere else."
+  Name = "Main Lobe Labs"
+  BinaryName = "main·lobe"
+  Image = "img/mainlobe/mark.svg"
+  ImageTitle = "Main Lobe Labs"
+  Content = "Main Lobe Labs studies how large language models actually behave under pressure: pruning, memorisation, and the gap between benchmark scores and mechanism. We publish everything, with code, controls, and stated confidence. **Small lab, narrow beam.**"
+  DoNotEdit = false
 
-# MapLibre base map (en-map figures). Public pk. token, client-side.
-mapboxToken = "pk.eyJ1IjoiYW5kcnlvbWFyenVraSIsImEiOiJjbXQ4eWJnaTYwMjVyMnpwcDk5a2ZsbXR0In0.Wm4Zsj-4zdBn0kmkmyLtTg"
-mapboxStyle = "light-v11"
+[profileMode]
+  enabled = false
 
-# Reading time: words-per-minute for the MIN READ label.
-# Hugo default is 200; set higher for faster/technical readers.
-readingTimeWPM = 250
-[seo]
-  ogBanner = "img/ogbanner.png"
+[search]
+  enable = true
+  contentLength = 0
 
-# Umami, self-hosted at umami.junkyard.sh (congo used the us.umami.is SaaS).
-# Loaded only in production (HUGO_ENVIRONMENT=production) to keep dev traffic out.
-[umamiAnalytics]
-  script = "https://umami.junkyard.sh/script.js"
-  site = "bb6395f2-323e-4762-b242-62c1ca258e6c"
+[comments]
+  enabled = false
 
+[footer]
+  hideCopyright = false
+  text = "Main Lobe Labs"

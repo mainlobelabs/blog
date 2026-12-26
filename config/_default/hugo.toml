@@ -1,5 +1,6 @@
 enableGitInfo = true
-baseURL = "https://mrzk.io/"
+theme = "PaperMod"
+baseURL = "http://localhost:1313/"
 defaultContentLanguage = "en"
 
 enableRobotsTXT = false

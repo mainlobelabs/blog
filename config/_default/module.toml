@@ -1,6 +1,1 @@
-[hugoVersion]
-    extended = true
-    min = "0.87.0"
-
-[[imports]]
-    path = "github.com/enokidev/ui-hugo"
+# PaperMod is loaded from themes/PaperMod in this preview.

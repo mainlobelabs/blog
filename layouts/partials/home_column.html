@@ -1,0 +1,16 @@
+{{- $pages := .pages | first 5 -}}
+<section class="home-column" id="{{ .title | lower }}" aria-labelledby="home-column-{{ .title | urlize }}">
+  <h2 id="home-column-{{ .title | urlize }}">{{ .title }}</h2>
+  {{- if $pages }}
+  <ol class="home-column-list">
+    {{- range $pages }}
+    <li>
+      <a href="{{ .Permalink }}">{{ .Title }}</a>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    </li>
+    {{- end }}
+  </ol>
+  {{- else }}
+  <p class="home-column-empty">{{ .empty }}</p>
+  {{- end }}
+</section>

@@ -1,56 +1,24 @@
-# config/_default/menus.en.toml
-
 [[main]]
-  name = "Blog"
-  pageRef = "posts"
+  name = "posts"
+  url = "/posts/"
   weight = 10
 
 [[main]]
-  name = "Topics"
-  pageRef = "tags"
+  name = "papers"
+  url = "/papers/"
   weight = 20
 
 [[main]]
-  name = "Papers"
-  pageRef = "papers"
-  weight = 15
-
-[[main]]
-  name = "GitHub"
-  url = "https://github.com/marzukia"
+  name = "tags"
+  url = "/tags/"
   weight = 30
-  [main.params]
-    icon = "github"
-    showName = false
-    target = "_blank"
 
 [[main]]
-  name = "LinkedIn"
-  url = "https://www.linkedin.com/in/andryomarzuki/"
-  weight = 30
-  [main.params]
-    icon = "linkedin"
-    showName = false
-    target = "_blank"
+  name = "search"
+  url = "/search/"
+  weight = 40
 
 [[main]]
-  identifier = "search"
-  weight = 99
-  [main.params]
-    action = "search"
-    icon = "search"
-
-[[main]]
-  name = "RSS"
-  url = "https://mrzk.io/index.xml"
-  weight = 30
-  [main.params]
-    icon = "rss"
-    showName = false
-    target = "_blank"
-    type = "application/rss+xml"
-
-[[main]]
-  name = "About"
-  pageRef = "about"
-  weight = 5
+  name = "about"
+  url = "/about/"
+  weight = 50

@@ -1,0 +1,7 @@
+{{- $label := .Get "tag" -}}
+{{- $title := .Get "cap" | default (.Get "title") -}}
+<figure class="papermod-custom-figure">
+  {{- with $label }}<figcaption>{{ $label }}</figcaption>{{ end }}
+  {{- with $title }}<figcaption>{{ $title }}</figcaption>{{ end }}
+  <div class="papermod-figure-note">Custom visualization placeholder — original shortcode: {{ .Name }}</div>
+</figure>

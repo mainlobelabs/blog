@@ -1,0 +1,21 @@
+<header class="header mainlobe-header">
+  <nav class="header-nav" aria-label="Primary">
+    <div class="logo">
+      <a href="https://mainlobe.sh" accesskey="h" title="Main Lobe Labs">
+        <span class="bracket">[</span>main<span class="dot">·</span>lobe<span class="bracket">]</span>&nbsp;labs
+      </a>
+    </div>
+    {{- $page_url := .Permalink | absLangURL }}
+    <ul id="menu" class="menu">
+      {{- range site.Menus.main }}
+      {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL)) | absLangURL }}
+      <li>
+        <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }}">
+          <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>{{ .Name }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    <span class="mainlobe-coords">37.80°S 144.94°E</span>
+  </nav>
+</header>

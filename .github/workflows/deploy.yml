@@ -34,25 +34,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      # go.mod replace-directs the theme at ../ui-hugo (dev-machine
-      # layout); in CI clone the private theme repo as the sibling so
-      # `go mod download` resolves. actions/checkout can't write outside
-      # the workspace, hence the raw clone.
-      - name: Checkout theme
-        run: |
-          git clone --depth 1 \
-            "https://x-access-token:${{ secrets.FRANKTROPIC_TOKEN }}@github.com/enokidev/ui-hugo.git" \
-            ../ui-hugo
+          submodules: recursive
 
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
-
-      - name: Download Go modules
-        run: |
-          cd /home/runner/work/blog/blog
-          go mod download
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
