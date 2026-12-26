@@ -57,7 +57,7 @@ curl -fsS http://127.0.0.1:8000/v1/chat/completions \
 
 ## Benchmark
 
-These are the measurements from that deployment. The pool came to **3,133,420 tokens** across both GPUs, with **16,384 input and 512 output tokens** per chat. The table keeps total output alongside decode/chat so the aggregate number doesn’t hide the per-chat cost.
+The pool came to **3,133,420 tokens** across both GPUs. Each chat used **16,384 input and 512 output tokens**; the table puts total output beside decode/chat so the aggregate number doesn’t hide the per-chat cost.
 
 {{< kv_pool total="3133420" label="3,133,420" gpus="2" contexts="262144,524288,1048576" >}}
 
@@ -79,7 +79,7 @@ These are the measurements from that deployment. The pool came to **3,133,420 to
 
 {{< /table_scroll >}}
 
-The KV-pool panel is just a visual summary; the charts are interactive, and the table keeps the raw values visible. One chat is best for per-chat decode and TTFT. Eight chats maximises aggregate output. Four chats is the compromise I’d actually start with when latency matters, rather than treating the highest total as the only number worth quoting.
+The KV-pool panel is just a visual summary; the charts are interactive, and the table keeps the raw values visible. The highest aggregate output comes at eight chats, but I’d start at four when latency matters because one chat is better for per-chat decode and TTFT; the highest total isn’t the only number worth quoting.
 
 ## Deployment profile
 
@@ -93,7 +93,7 @@ These are the values I ran. They are not universal defaults; your hardware and w
 
 ## Active vLLM configuration
 
-I’ve removed the comments from the active Compose file; these are the flags I actually ran.
+I’ve removed the comments from the active Compose file so you can see the flags I actually ran.
 
 ```yaml
 name: vllm-nemochonk
