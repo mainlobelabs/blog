@@ -1,0 +1,6 @@
+{{- $resource := .Page.Resources.Get "banner.svg" -}}
+{{- if not $resource -}}{{ errorf "recipe_banner: banner.svg not found in page resources" }}{{- end -}}
+<figure class="recipe-banner">
+  <img src="{{ $resource.RelPermalink }}" alt="{{ .Get "alt" | default "Main Lobe Labs recipe banner" }}" width="1200" height="630" loading="eager">
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end -}}
+</figure>

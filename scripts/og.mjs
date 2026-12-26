@@ -8,7 +8,7 @@
 // Outputs are regenerated on every build, so adding a post needs zero manual work.
 //
 // Design system: Main Lobe dark palette, amber accents, hard offset shadow,
-// Anton display (solid + hollow last word), Archivo labels, and tag chips.
+// Instrument Sans display (solid + hollow last word), labels, and tag chips.
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { createElement as h } from "satori/jsx";
@@ -30,12 +30,12 @@ const GRID = "rgba(215,222,228,0.07)";
 const GRIDBG = `linear-gradient(to right, ${GRID} 1px, transparent 1px), linear-gradient(to bottom, ${GRID} 1px, transparent 1px)`;
 
 // ---- fonts (committed, woff1 — satori's bundled opentype is woff1-only) ----
-const fontDir = join(ROOT, "fonts");
+const fontDir = join(ROOT, "static/fonts");
 const fonts = [
-  { name: "Anton", data: readFileSync(join(fontDir, "anton.woff")), weight: 400 },
-  { name: "Archivo", data: readFileSync(join(fontDir, "archivo-400.woff")), weight: 400 },
-  { name: "Archivo", data: readFileSync(join(fontDir, "archivo-600.woff")), weight: 600 },
-  { name: "Archivo", data: readFileSync(join(fontDir, "archivo-700.woff")), weight: 700 },
+  { name: "Instrument Sans", data: readFileSync(join(fontDir, "instrument-sans-400.woff")), weight: 400 },
+  { name: "Instrument Sans", data: readFileSync(join(fontDir, "instrument-sans-500.woff")), weight: 500 },
+  { name: "Instrument Sans", data: readFileSync(join(fontDir, "instrument-sans-600.woff")), weight: 600 },
+  { name: "Instrument Sans", data: readFileSync(join(fontDir, "instrument-sans-700.woff")), weight: 700 },
 ];
 
 const W = 1200;
@@ -49,8 +49,8 @@ const URL = "mainlobe.sh";
 // ---- element helpers (satori: every container with children needs display) ----
 const d = (style, ...c) => h("div", { style: { display: "flex", ...style } }, ...c);
 const sp = (style, ...c) => h("span", { style: { display: "flex", ...style } }, ...c);
-const mono = (o = {}) => ({ fontFamily: "Archivo, sans-serif", textTransform: "uppercase", letterSpacing: "0.08em", ...o });
-const anton = (o = {}) => ({ fontFamily: "Anton, sans-serif", textTransform: "uppercase", ...o });
+const mono = (o = {}) => ({ fontFamily: "Instrument Sans, sans-serif", textTransform: "uppercase", letterSpacing: "0.08em", ...o });
+const display = (o = {}) => ({ fontFamily: "Instrument Sans, sans-serif", fontWeight: 700, textTransform: "uppercase", ...o });
 
 const chip = (t) =>
   sp({ ...mono({ fontSize: 15, fontWeight: 700, letterSpacing: "0.06em" }), padding: "10px 16px", border: `2px solid ${INK}`, background: PAPER2, color: INK, whiteSpace: "nowrap" }, t);
@@ -73,19 +73,38 @@ const metaRow = ({ date, words, kind = "POSTS" }) =>
 
 const rule = () => d({ borderTop: `2px solid ${INK}`, marginTop: 14 });
 
-// Anton avg glyph width ~0.58em. Pick the largest size in [56..92] whose
-// estimated wrapped line count fits the title area (300px).
+// Instrument Sans avg glyph width ~0.68em. Pick the largest size in [44..92]
+// whose word-aware wrapped line count fits the title area (300px).
 const TITLE_MAX_W = 960;
 const TITLE_AREA_H = 300;
+function estimateWrappedLines(text, fontSize, maxWidth) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const spaceWidth = fontSize * 0.28;
+  let lines = 1;
+  let lineWidth = 0;
+  for (const word of words) {
+    const wordWidth = word.length * fontSize * 0.68;
+    if (lineWidth > 0 && lineWidth + spaceWidth + wordWidth > maxWidth) {
+      lines += 1;
+      lineWidth = wordWidth;
+    } else {
+      lineWidth += (lineWidth > 0 ? spaceWidth : 0) + wordWidth;
+    }
+  }
+  return lines;
+}
 function fitTitleSize(title, maxW = TITLE_MAX_W, areaH = TITLE_AREA_H) {
-  const chars = title.length;
   const longestWord = Math.max(...title.split(/\s+/).map((w) => w.length));
-  for (let s = 92; s >= 56; s--) {
-    if (s * 0.58 * longestWord > maxW) continue; // one word must fit a line
-    const lines = Math.ceil((chars * 0.58 * s) / maxW);
+  const lastSpace = title.lastIndexOf(" ");
+  const rest = lastSpace > 0 ? title.slice(0, lastSpace) : title;
+  const hasSeparateLastWord = lastSpace > 0;
+  for (let s = 92; s >= 44; s--) {
+    if (s * 0.68 * longestWord > maxW) continue; // one word must fit a line
+    const restLines = estimateWrappedLines(rest, s, maxW);
+    const lines = restLines + (hasSeparateLastWord ? 1 : 0);
     if (lines * 0.95 * s <= areaH) return s;
   }
-  return 56;
+  return 44;
 }
 
 // ---- poster for a post / paper ----
@@ -95,7 +114,7 @@ function poster({ title, date, words, tags, kind = "POSTS" }) {
   const i = safe.lastIndexOf(" ");
   const rest = i > 0 ? safe.slice(0, i) : safe;
   const last = i > 0 ? safe.slice(i + 1) : "";
-  const titleStyle = (color) => ({ display: "flex", ...anton({ fontSize: size, lineHeight: 0.95, letterSpacing: "0.5px", color, margin: 0, maxWidth: TITLE_MAX_W }) });
+  const titleStyle = (color) => ({ display: "flex", ...display({ fontSize: size, lineHeight: 0.95, letterSpacing: "0.5px", color, margin: 0, maxWidth: TITLE_MAX_W }) });
 
   const bottom = d({ justifyContent: "space-between", alignItems: "flex-end", marginTop: "auto", gap: 24 },
     tags.length

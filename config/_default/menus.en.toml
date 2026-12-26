@@ -4,21 +4,21 @@
   weight = 10
 
 [[main]]
-  name = "papers"
-  url = "/papers/"
+  name = "benchmarks"
+  url = "/benchmarks/"
   weight = 20
 
 [[main]]
-  name = "tags"
-  url = "/tags/"
+  name = "recipes"
+  url = "/recipes/"
   weight = 30
+
+[[main]]
+  name = "papers"
+  url = "/papers/"
+  weight = 40
 
 [[main]]
   name = "search"
   url = "/search/"
-  weight = 40
-
-[[main]]
-  name = "about"
-  url = "/about/"
   weight = 50

@@ -1,0 +1,35 @@
+{
+  "type": "line",
+  "data": {
+    "labels": ["1 chat", "4 chats", "8 chats"],
+    "datasets": [
+      {
+        "label": "Median TTFT (s)",
+        "data": [3.97, 11.71, 20.02],
+        "type": "line",
+        "yAxisID": "y",
+        "borderColor": "#E8A33D",
+        "backgroundColor": "#E8A33D",
+        "pointBackgroundColor": "#0B1014",
+        "pointBorderColor": "#E8A33D",
+        "pointBorderWidth": 2,
+        "pointRadius": 5,
+        "tension": 0.25
+      }
+    ]
+  },
+  "options": {
+    "plugins": {
+      "title": {"display": true, "text": "Median time to first token", "color": "#D7DEE4"},
+      "legend": {"display": false}
+    },
+    "scales": {
+      "y": {
+        "position": "left",
+        "beginAtZero": true,
+        "suggestedMax": 25,
+        "title": {"display": true, "text": "TTFT (s)"}
+      }
+    }
+  }
+}

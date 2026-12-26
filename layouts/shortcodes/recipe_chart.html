@@ -1,0 +1,14 @@
+{{- $name := .Get "data" -}}
+{{- $resource := .Page.Resources.Get $name -}}
+{{- if not $resource -}}{{ errorf "recipe_chart: data resource %q not found" $name }}{{- end -}}
+{{- $config := transform.Unmarshal $resource.Content -}}
+{{- $title := .Get "title" | default "Interactive recipe chart" -}}
+<div class="recipe-chart" data-recipe-chart>
+  <script type="application/json" class="recipe-chart-data">{{ $config | jsonify | safeJS }}</script>
+  <canvas role="img" aria-label="{{ $title }}">Interactive chart. See the accompanying data table.</canvas>
+</div>
+{{- if not (.Page.Store.Get "recipeChartAssets") -}}
+  {{- .Page.Store.Set "recipeChartAssets" true -}}
+  <script src="{{ "js/chart.umd.min.js" | relURL }}" defer></script>
+  <script src="{{ "js/recipe-charts.js" | relURL }}" defer></script>
+{{- end -}}

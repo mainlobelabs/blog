@@ -5,7 +5,7 @@
     <a href="{{ "" | relLangURL }}" class="mr-2 flex items-center">
       {{- $isSVG := and $logo.MediaType (eq $logo.MediaType.SubType "svg") }}
       {{- if $isSVG }}
-        {{- /* Inline the SVG so its <text> uses the page's loaded Roboto instead of
+        {{- /* Inline the SVG so its <text> uses the page's loaded Instrument Sans instead of
                falling back to a serif when rendered as an <img>. */ -}}
         <span class="mrzk-logo {{ if $logo_dark }}dark:hidden flex{{ else }}flex{{ end }}">{{ $logo.Content | replaceRE `<\?xml[^>]*\?>` "" | safeHTML }}</span>
         {{- if $logo_dark }}

@@ -1,0 +1,32 @@
+{
+  "type": "bar",
+  "data": {
+    "labels": ["1 chat", "4 chats", "8 chats"],
+    "datasets": [
+      {
+        "label": "Decode per chat (tok/s)",
+        "data": [182.77, 110.39, 61.03],
+        "type": "bar",
+        "yAxisID": "y",
+        "backgroundColor": "#E8A33D",
+        "borderColor": "#E8A33D",
+        "borderWidth": 1,
+        "borderRadius": 3
+      }
+    ]
+  },
+  "options": {
+    "plugins": {
+      "title": {"display": true, "text": "Decode per chat"},
+      "legend": {"display": false}
+    },
+    "scales": {
+      "y": {
+        "position": "left",
+        "beginAtZero": true,
+        "suggestedMax": 200,
+        "title": {"display": true, "text": "Decode (tok/s)"}
+      }
+    }
+  }
+}

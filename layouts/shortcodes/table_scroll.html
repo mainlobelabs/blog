@@ -1,0 +1,4 @@
+{{- $label := .Get "label" | default "Scrollable data table" -}}
+<div class="table-scroll" role="region" aria-label="{{ $label }}" tabindex="0">
+  {{ .Inner | markdownify }}
+</div>

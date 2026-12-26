@@ -6,6 +6,9 @@
     {{- range $pages }}
     <li>
       <a href="{{ .Permalink }}">{{ .Title }}</a>
+      {{- if .Description }}
+      <p class="home-column-blurb">{{ .Description | plainify | htmlUnescape }}</p>
+      {{- end }}
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
     </li>
     {{- end }}

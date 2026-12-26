@@ -49,6 +49,7 @@ jobs:
         run: |
           bun install --frozen-lockfile
           bun run og
+          bun run og:recipe
 
       - name: Build with Hugo
         env:

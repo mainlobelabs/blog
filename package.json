@@ -2,10 +2,13 @@
   "name": "mrzk-blog",
   "private": true,
   "scripts": {
-    "og": "bun run scripts/og.mjs"
+    "og": "bun run scripts/og.mjs",
+    "og:recipe": "bun run scripts/recipe-og.mjs --input content/recipes/serving-nemochonk-nano-blackwell-rtx-pro-5000-x2/banner.json --output content/recipes/serving-nemochonk-nano-blackwell-rtx-pro-5000-x2",
+    "og:recipe:mockups": "bun run scripts/recipe-og.mjs --mockups --input content/recipes/serving-nemochonk-nano-blackwell-rtx-pro-5000-x2/banner.json"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
+    "chart.js": "^4.4.7",
     "satori": "^0.33.4"
   }
 }
